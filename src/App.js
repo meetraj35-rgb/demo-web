@@ -5,6 +5,12 @@ import Statcard from "./Components/Statcard";
 import { useFinance } from "./Context/Financecontext";
 import { formatCurrency, summarizeTransactions } from "./Utils/Calculations";
 import "./App.css";
+import Emi from "./Pages/Planning/Emi";
+import Sip from "./Pages/Planning/Sip";
+import Savings from "./Pages/Planning/Savings";
+import Goals from "./Pages/Planning/Goals";
+import Investment from "./Pages/Planning/Investment";
+import Reports from "./Pages/Planning/Reports";
 
 function Home() {
   return (
@@ -97,6 +103,12 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/emi-calculator" element={<Emi />} />
+<Route path="/sip-calculator" element={<Sip />} />
+<Route path="/savings" element={<Savings />} />
+<Route path="/goals" element={<Goals />} />
+<Route path="/investments" element={<Investment />} />
+<Route path="/reports" element={<Reports />} />
       </Route>
     </Routes>
   );
