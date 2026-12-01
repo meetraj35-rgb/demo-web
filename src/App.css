@@ -19,6 +19,49 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  min-width: 0;
+}
+
+.wealthify-content main {
+  flex: 1;
+}
+
+.wealthify-muted {
+  color: var(--wf-muted);
+}
+
+.wealthify-hero {
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--wf-card-radius);
+  background: var(--wf-primary);
+  color: var(--wf-card);
+}
+
+.wealthify-hero h1 {
+  max-width: 18ch;
+  font-weight: 700;
+}
+
+.wealthify-hero-label {
+  color: #6ee7b7;
+  font-weight: 600;
+}
+
+.wealthify-button {
+  border-radius: var(--wf-button-radius);
+  background: var(--wf-secondary);
+  color: var(--wf-primary);
+  font-weight: 600;
+}
+
+.wealthify-button:hover,
+.wealthify-button:focus-visible {
+  background: #6ee7b7;
+  color: var(--wf-primary);
+}
+
+.wealthify-stat-card {
+  display: flex;
   align-items: center;
   justify-content: center;
   font-size: calc(10px + 2vmin);
