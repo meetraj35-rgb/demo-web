@@ -1,146 +1,128 @@
 .wealthify-home {
-  --home-primary: #0f172a;
-  --home-accent: #10b981;
-  --home-background: #f8fafc;
-  --home-surface: #ffffff;
-  --home-text: #1e293b;
-  --home-muted: #64748b;
-  --home-border: #e2e8f0;
-  --home-card-radius: 12px;
-  --home-button-radius: 8px;
+  --wealthify-navy: #0f172a;
+  --wealthify-green: #10b981;
+  --wealthify-surface: #ffffff;
+  --wealthify-muted: #64748b;
+  --wealthify-border: #e2e8f0;
 
-  background-color: var(--home-background);
-  color: var(--home-text);
+  background-color: #f8fafc;
+  color: #1e293b;
   font-family: "Poppins", system-ui, sans-serif;
   text-align: left;
 }
 
-.wealthify-home .wealthify-home__hero {
+.wealthify-home__hero {
   padding-block: clamp(3rem, 8vw, 6rem);
-  background: linear-gradient(135deg, var(--home-primary), #134e4a);
-  color: var(--home-surface);
+  background: linear-gradient(135deg, var(--wealthify-navy), #134e4a);
+  color: var(--wealthify-surface);
 }
 
-.wealthify-home .wealthify-home__brand {
+.wealthify-home__brand {
+  margin-bottom: 0.75rem;
   color: #6ee7b7;
   font-weight: 700;
-  margin-bottom: 0.75rem;
 }
 
-.wealthify-home h1 {
-  font-size: clamp(2.15rem, 5vw, 3.75rem);
+.wealthify-home__hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 5vw, 3.75rem);
   font-weight: 700;
   line-height: 1.12;
 }
 
-.wealthify-home .wealthify-home__description {
+.wealthify-home__intro {
   max-width: 34rem;
-  margin-block: 1rem 1.75rem;
+  margin-block: 1rem 1.5rem;
   color: #cbd5e1;
   line-height: 1.7;
 }
 
-.wealthify-home .wealthify-home__button {
-  border-radius: var(--home-button-radius);
-  padding: 0.7rem 1.25rem;
+.wealthify-home .btn {
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
   font-weight: 600;
 }
 
-.wealthify-home .wealthify-home__button--primary {
-  background-color: var(--home-accent);
-  color: var(--home-primary);
+.wealthify-home .wealthify-home__primary {
+  background-color: var(--wealthify-green);
+  color: var(--wealthify-navy);
 }
 
-.wealthify-home .wealthify-home__button--primary:hover {
+.wealthify-home .wealthify-home__primary:hover {
   background-color: #34d399;
-  color: var(--home-primary);
+  color: var(--wealthify-navy);
 }
 
-.wealthify-home .wealthify-home__button--outline {
+.wealthify-home .wealthify-home__outline {
   border-color: #cbd5e1;
-  color: var(--home-surface);
+  color: var(--wealthify-surface);
 }
 
-.wealthify-home .wealthify-home__button--outline:hover {
-  background-color: var(--home-surface);
-  color: var(--home-primary);
+.wealthify-home .wealthify-home__outline:hover {
+  background-color: var(--wealthify-surface);
+  color: var(--wealthify-navy);
 }
 
-.wealthify-home .wealthify-home__button:focus-visible {
+.wealthify-home .btn:focus-visible {
   outline: 3px solid #6ee7b7;
   outline-offset: 4px;
 }
 
-.wealthify-home .wealthify-home__preview,
-.wealthify-home .wealthify-home__feature {
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border: 1px solid var(--home-border);
-  border-radius: var(--home-card-radius);
-  background-color: var(--home-surface);
-  color: var(--home-text);
+.wealthify-home__card {
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--wealthify-border);
+  border-radius: 12px;
+  background-color: var(--wealthify-surface);
+  color: #1e293b;
 }
 
-.wealthify-home .wealthify-home__preview {
-  box-shadow: 0 20px 50px rgb(15 23 42 / 25%);
+.wealthify-home__muted,
+.wealthify-home__totals dt {
+  color: var(--wealthify-muted);
 }
 
-.wealthify-home .wealthify-home__preview h2 {
-  font-size: 1.125rem;
-}
-
-.wealthify-home .wealthify-home__balance {
-  margin-bottom: 1rem;
-  color: var(--home-primary);
+.wealthify-home__balance {
+  color: var(--wealthify-navy);
   font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 700;
 }
 
-.wealthify-home .wealthify-home__totals {
+.wealthify-home__totals {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--home-border);
+  border-top: 1px solid var(--wealthify-border);
 }
 
-.wealthify-home .wealthify-home__totals dd {
-  margin-bottom: 0;
+.wealthify-home__totals dd {
+  margin: 0;
 }
 
-.wealthify-home .wealthify-home__muted,
-.wealthify-home .wealthify-home__totals dt {
-  color: var(--home-muted);
+.wealthify-home__feature {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.wealthify-home .wealthify-home__feature {
-  transition: box-shadow 180ms ease, border-color 180ms ease;
-}
-
-.wealthify-home .wealthify-home__feature:hover {
-  border-color: var(--home-accent);
+.wealthify-home__feature:hover {
+  border-color: var(--wealthify-green);
   box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
 }
 
-.wealthify-home .wealthify-home__icon {
+.wealthify-home__icon {
   display: inline-grid;
   width: 2.75rem;
   height: 2.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   place-items: center;
-  border-radius: var(--home-button-radius);
+  border-radius: 8px;
   background-color: #d1fae5;
   color: #065f46;
   font-size: 1.25rem;
 }
 
-.wealthify-home .wealthify-home__feature h3 {
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .wealthify-home .wealthify-home__feature {
+  .wealthify-home__feature {
     transition: none;
   }
 }
