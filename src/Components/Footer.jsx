@@ -116,7 +116,7 @@ export default function Footer() {
 
           <i className="bi bi-code-slash me-2"></i>
 
-          Developed by Binary Brothers
+          Developed by Binary Brothers  ( Harsh Mistry , Meetraj Parmar , Nishar Shaikh )
 
         </span>
 
