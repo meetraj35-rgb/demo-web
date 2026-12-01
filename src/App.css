@@ -1,21 +1,17 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.wealthify-layout {
   min-height: 100vh;
+  background: var(--wf-background);
+  color: var(--wf-text);
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+.wealthify-layout-body {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--wf-header-height));
+}
+
+.wealthify-content {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -63,20 +59,53 @@
 .wealthify-stat-card {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--wf-border);
+  border-radius: var(--wf-card-radius);
+  background: var(--wf-card);
+  transition: box-shadow 160ms ease;
 }
 
-.App-link {
-  color: #61dafb;
+.wealthify-stat-card:hover {
+  box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+.wealthify-stat-icon {
+  display: grid;
+  flex: 0 0 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: var(--wf-button-radius);
+  background: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+.wealthify-stat-income {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.wealthify-stat-expense {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.wealthify-stat-label {
+  margin: 0 0 0.25rem;
+  color: var(--wf-muted);
+  font-size: 0.875rem;
+}
+
+.wealthify-stat-value {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+@media (min-width: 992px) {
+  .wealthify-layout-body {
+    flex-direction: row;
   }
 }
