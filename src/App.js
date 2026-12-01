@@ -3,22 +3,22 @@ import React from "react";
 import { Link, Route, Routes } from "react-router-dom";
 
 import Layout from "./Components/Layout";
-import Statcard from "./Components/Statcard";
-
-import { useFinance } from "./Context/Financecontext";
-
-import {
-  formatCurrency,
-  summarizeTransactions
-} from "./Utils/Calculations";
-
 import "./App.css";
 
+// =============================
 // USER MODULE
+// =============================
 
 import Home from "./Pages/User/Home";
+import Dashboard from "./Pages/User/Dashboard";
+import Login from "./Pages/User/Login";
+import Register from "./Pages/User/Register";
+import Profile from "./Pages/User/Profile";
+import Setting from "./Pages/User/Setting";
 
+// =============================
 // PLANNING MODULE
+// =============================
 
 import Emi from "./Pages/Planning/Emi";
 import Sip from "./Pages/Planning/Sip";
@@ -27,125 +27,34 @@ import Goals from "./Pages/Planning/Goals";
 import Investment from "./Pages/Planning/Investment";
 import Reports from "./Pages/Planning/Reports";
 
-
-// DASHBOARD
-
-function Dashboard() {
-
-  const {
-    currentUser,
-    transactions,
-    storageError
-  } = useFinance();
-
-  const {
-    income,
-    expenses,
-    balance
-  } = summarizeTransactions(transactions);
-
-  return (
-    <section aria-labelledby="dashboard-title">
-
-      <h1 id="dashboard-title" className="h2 mb-2">
-        Financial Dashboard
-      </h1>
-
-      {storageError && (
-        <p className="alert alert-warning" role="alert">
-          {storageError}
-        </p>
-      )}
-
-      {!storageError && !currentUser && (
-        <p className="wealthify-muted mb-4">
-          No active demo user. Login to view your
-          financial records.
-        </p>
-      )}
-
-      {!storageError &&
-        currentUser &&
-        transactions.length === 0 && (
-
-          <p className="wealthify-muted mb-4">
-            No transactions found for this user.
-          </p>
-
-        )}
-
-      <div className="row g-3">
-
-        <div className="col-12 col-md-6 col-xl-4">
-
-          <Statcard
-            label="Total Income"
-            value={formatCurrency(income)}
-            icon="arrow-down-left"
-            tone="income"
-          />
-
-        </div>
-
-        <div className="col-12 col-md-6 col-xl-4">
-
-          <Statcard
-            label="Total Expenses"
-            value={formatCurrency(expenses)}
-            icon="arrow-up-right"
-            tone="expense"
-          />
-
-        </div>
-
-        <div className="col-12 col-md-6 col-xl-4">
-
-          <Statcard
-            label="Net Balance"
-            value={formatCurrency(balance)}
-            icon="wallet2"
-            tone="balance"
-          />
-
-        </div>
-
-      </div>
-
-    </section>
-  );
-}
-
-
+// =============================
 // PAGE NOT FOUND
+// =============================
 
 function NotFound() {
   return (
-    <section>
+    <section className="text-center py-5">
+      <h1>404</h1>
+      <h2>Page Not Found</h2>
 
-      <h1 className="h2">
-        Page Not Found
-      </h1>
-
-      <Link to="/">
+      <Link to="/" className="btn btn-success mt-3">
         Back to Home
       </Link>
-
     </section>
   );
 }
 
-
-// MAIN ROUTING
+// =============================
+// MAIN APP ROUTES
+// =============================
 
 export default function App() {
-
   return (
-
     <Routes>
 
       <Route element={<Layout />}>
 
-        {/* USER ROUTES */}
+        {/* USER MODULE */}
 
         <Route index element={<Home />} />
 
@@ -154,8 +63,27 @@ export default function App() {
           element={<Dashboard />}
         />
 
+        <Route
+          path="/login"
+          element={<Login />}
+        />
 
-        {/* PLANNING ROUTES */}
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+
+        <Route
+          path="/profile"
+          element={<Profile />}
+        />
+
+        <Route
+          path="/settings"
+          element={<Setting />}
+        />
+
+        {/* PLANNING MODULE */}
 
         <Route
           path="/savings"
@@ -187,8 +115,7 @@ export default function App() {
           element={<Reports />}
         />
 
-
-        {/* NOT FOUND ROUTE */}
+        {/* PAGE NOT FOUND */}
 
         <Route
           path="*"
@@ -198,6 +125,5 @@ export default function App() {
       </Route>
 
     </Routes>
-
   );
 }
