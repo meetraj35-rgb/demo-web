@@ -1,0 +1,28 @@
+.wealthify-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  min-height: var(--wf-header-height);
+  background: var(--wf-primary);
+}
+
+.wealthify-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--wf-card);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wealthify-brand:hover,
+.wealthify-brand:focus-visible {
+  color: #6ee7b7;
+}
+
+.wealthify-brand .bi {
+  color: var(--wf-secondary);
+}

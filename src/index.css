@@ -1,13 +1,16 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+:root {
+  --wf-primary: #0f172a;
+  --wf-secondary: #10b981;
+  --wf-background: #f8fafc;
+  --wf-card: #ffffff;
+  --wf-text: #1e293b;
+  --wf-muted: #64748b;
+  --wf-danger: #ef4444;
+  --wf-warning: #f59e0b;
+  --wf-border: #e2e8f0;
+  --wf-card-radius: 12px;
+  --wf-button-radius: 8px;
+  --wf-header-height: 64px;
 }

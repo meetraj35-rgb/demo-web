@@ -1,0 +1,11 @@
+.wealthify-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--wf-border);
+  background: var(--wf-card);
+  color: var(--wf-muted);
+  font-size: 0.8rem;
+}
