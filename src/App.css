@@ -1,111 +1,39 @@
-.wealthify-layout {
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
   min-height: 100vh;
-  background: var(--wf-background);
-  color: var(--wf-text);
-  font-family: "Poppins", system-ui, sans-serif;
-}
-
-.wealthify-layout-body {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - var(--wf-header-height));
-}
-
-.wealthify-content {
   display: flex;
   flex: 1;
   flex-direction: column;
-  min-width: 0;
-}
-
-.wealthify-content main {
-  flex: 1;
-}
-
-.wealthify-muted {
-  color: var(--wf-muted);
-}
-
-.wealthify-hero {
-  padding: clamp(1.5rem, 5vw, 4rem);
-  border-radius: var(--wf-card-radius);
-  background: var(--wf-primary);
-  color: var(--wf-card);
-}
-
-.wealthify-hero h1 {
-  max-width: 18ch;
-  font-weight: 700;
-}
-
-.wealthify-hero-label {
-  color: #6ee7b7;
-  font-weight: 600;
-}
-
-.wealthify-button {
-  border-radius: var(--wf-button-radius);
-  background: var(--wf-secondary);
-  color: var(--wf-primary);
-  font-weight: 600;
-}
-
-.wealthify-button:hover,
-.wealthify-button:focus-visible {
-  background: #6ee7b7;
-  color: var(--wf-primary);
-}
-
-.wealthify-stat-card {
-  display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1.25rem;
-  border: 1px solid var(--wf-border);
-  border-radius: var(--wf-card-radius);
-  background: var(--wf-card);
-  transition: box-shadow 160ms ease;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
 }
 
-.wealthify-stat-card:hover {
-  box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
+.App-link {
+  color: #61dafb;
 }
 
-.wealthify-stat-icon {
-  display: grid;
-  flex: 0 0 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: var(--wf-button-radius);
-  background: #e2e8f0;
-  font-size: 1.1rem;
-}
-
-.wealthify-stat-income {
-  background: #d1fae5;
-  color: #065f46;
-}
-
-.wealthify-stat-expense {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.wealthify-stat-label {
-  margin: 0 0 0.25rem;
-  color: var(--wf-muted);
-  font-size: 0.875rem;
-}
-
-.wealthify-stat-value {
-  margin: 0;
-  overflow-wrap: anywhere;
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-@media (min-width: 992px) {
-  .wealthify-layout-body {
-    flex-direction: row;
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
