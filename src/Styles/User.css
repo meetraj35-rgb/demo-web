@@ -1,128 +1,571 @@
+
+/* ==============================
+   WEALTHIFY HOME PAGE
+============================== */
+
 .wealthify-home {
-  --wealthify-navy: #0f172a;
-  --wealthify-green: #10b981;
-  --wealthify-surface: #ffffff;
-  --wealthify-muted: #64748b;
-  --wealthify-border: #e2e8f0;
-
-  background-color: #f8fafc;
   color: #1e293b;
-  font-family: "Poppins", system-ui, sans-serif;
-  text-align: left;
+  font-family: "Poppins", sans-serif;
+  min-width: 0;
 }
 
-.wealthify-home__hero {
-  padding-block: clamp(3rem, 8vw, 6rem);
-  background: linear-gradient(135deg, var(--wealthify-navy), #134e4a);
-  color: var(--wealthify-surface);
+/* HERO SECTION */
+
+.wealthify-home .wf-home-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  padding: 45px;
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse at 95% 10%,
+      #176057 0,
+      transparent 55%
+    ),
+    linear-gradient(135deg, #0f172a, #132d37);
+  color: white;
+  overflow: hidden;
 }
 
-.wealthify-home__brand {
-  margin-bottom: 0.75rem;
+.wf-home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a7f3d0;
+  background: #ffffff0d;
+  border: 1px solid #ffffff26;
+  border-radius: 50px;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.wealthify-home .wf-home-hero h1 {
+  margin: 22px 0;
+  font-size: clamp(30px, 3.5vw, 55px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -1.5px;
+}
+
+.wf-home-hero h1 span {
   color: #6ee7b7;
-  font-weight: 700;
 }
 
-.wealthify-home__hero h1 {
-  max-width: 16ch;
-  font-size: clamp(2rem, 5vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.12;
-}
-
-.wealthify-home__intro {
-  max-width: 34rem;
-  margin-block: 1rem 1.5rem;
+.wf-home-hero-copy > p {
   color: #cbd5e1;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.9;
 }
 
-.wealthify-home .btn {
-  padding: 0.65rem 1.15rem;
-  border-radius: 8px;
+/* HERO BUTTONS */
+
+.wf-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.wf-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.wf-home-btn-primary {
+  background: #6ee7b7;
+  color: #064e3b;
+  border: 1px solid #6ee7b7;
+}
+
+.wf-home-btn-primary:hover {
+  background: #a7f3d0;
+  color: #064e3b;
+  transform: translateY(-3px);
+}
+
+.wf-home-btn-outline {
+  color: white;
+  border: 1px solid #94a3b8;
+}
+
+.wf-home-btn-outline:hover {
+  background: #ffffff18;
+  color: white;
+}
+
+.wf-home-hero-note {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.wf-home-hero-note i {
+  color: #6ee7b7;
+}
+
+/* DASHBOARD PREVIEW */
+
+.wf-home-preview {
+  min-width: 0;
+  padding: 25px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  color: #0f172a;
+  box-shadow: 0 22px 55px #0004;
+}
+
+.wf-home-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
   font-weight: 600;
 }
 
-.wealthify-home .wealthify-home__primary {
-  background-color: var(--wealthify-green);
-  color: var(--wealthify-navy);
+.wf-home-preview-top i {
+  color: #047857;
 }
 
-.wealthify-home .wealthify-home__primary:hover {
-  background-color: #34d399;
-  color: var(--wealthify-navy);
+.wf-home-demo {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
 }
 
-.wealthify-home .wealthify-home__outline {
-  border-color: #cbd5e1;
-  color: var(--wealthify-surface);
-}
-
-.wealthify-home .wealthify-home__outline:hover {
-  background-color: var(--wealthify-surface);
-  color: var(--wealthify-navy);
-}
-
-.wealthify-home .btn:focus-visible {
-  outline: 3px solid #6ee7b7;
-  outline-offset: 4px;
-}
-
-.wealthify-home__card {
-  padding: clamp(1rem, 4vw, 1.75rem);
-  border: 1px solid var(--wealthify-border);
+.wf-home-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 20px 0;
+  padding: 20px;
+  background: #ecfdf5;
   border-radius: 12px;
-  background-color: var(--wealthify-surface);
-  color: #1e293b;
 }
 
-.wealthify-home__muted,
-.wealthify-home__totals dt {
-  color: var(--wealthify-muted);
+.wf-home-balance span {
+  color: #047857;
+  font-size: 13px;
 }
 
-.wealthify-home__balance {
-  color: var(--wealthify-navy);
-  font-size: clamp(2rem, 5vw, 2.75rem);
+.wf-home-balance strong {
+  font-size: 36px;
   font-weight: 700;
 }
 
-.wealthify-home__totals {
+.wf-home-balance small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* INCOME AND EXPENSE CARDS */
+
+.wf-home-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wf-home-mini-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.wf-home-mini-grid span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.wf-home-mini-grid strong {
+  color: #0f172a;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.wf-home-in {
+  color: #059669;
+}
+
+.wf-home-out {
+  color: #ef4444;
+}
+
+/* MONEY FLOW CHART */
+
+.wf-home-chart-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 25px 0 15px;
+  font-size: 13px;
+}
+
+.wf-home-chart-title > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.wf-home-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.wf-home-dot-muted {
+  background: #94a3b8;
+  margin-left: 5px;
+}
+
+.wf-home-chart {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wf-home-bar-group {
+  text-align: center;
+}
+
+.wf-home-bar-pair {
+  height: 130px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  border-bottom: 1px solid #e2e8f0;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 25px,
+    #f1f5f9 25px,
+    #f1f5f9 26px
+  );
+}
+
+.wf-home-bar-pair span {
+  width: 32%;
+  max-width: 18px;
+  background: #10b981;
+  border-radius: 5px 5px 0 0;
+}
+
+.wf-home-bar-pair span + span {
+  background: #94a3b8;
+}
+
+.wf-home-bar-group small {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.wf-home-preview-bottom {
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+/* BENEFITS */
+
+.wf-home-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 22px;
+  margin-top: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.wf-home-benefits > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wf-home-benefits i {
+  color: #047857;
+  font-size: 24px;
+}
+
+/* COMMON SECTION HEADING */
+
+.wf-home-section {
+  padding-top: 60px;
+  scroll-margin-top: 85px;
+}
+
+.wf-home-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 35px;
+}
+
+.wf-home-heading > span {
+  color: #047857;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.wf-home-heading h2 {
+  color: #0f172a;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.wf-home-heading p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* FEATURE CARDS */
+
+.wf-home-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wf-home-feature {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 25px;
+  min-width: 0;
+  transition: 0.3s ease;
+}
+
+.wf-home-feature:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px #0f172a15;
+  border-color: #10b981;
+}
+
+.wf-home-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #d1fae5;
+  color: #047857;
+  border-radius: 14px;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.wf-home-feature h3 {
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.wf-home-feature p {
+  color: #64748b;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.wf-home-feature-links {
   display: flex;
   flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.wf-home-feature-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #047857;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.wf-home-feature-links a:hover {
+  text-decoration: underline;
+}
+
+/* HOW IT WORKS */
+
+.wf-home-step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.wf-home-step-grid article {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #10b981;
+  border-radius: 12px;
+}
+
+.wf-home-step-number {
+  display: block;
+  color: #047857;
+  font-size: 35px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.wf-home-step-grid h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.wf-home-step-grid p {
+  color: #64748b;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* CALL TO ACTION */
+
+.wf-home-cta {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--wealthify-border);
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 40px;
+  padding: 35px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #064e3b
+  );
+  color: white;
 }
 
-.wealthify-home__totals dd {
+.wf-home-cta > div > span {
+  color: #6ee7b7;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.wealthify-home .wf-home-cta h2 {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.wf-home-cta p {
+  color: #cbd5e1;
   margin: 0;
+  font-size: 14px;
 }
 
-.wealthify-home__feature {
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+.wealthify-home a:focus-visible {
+  outline: 3px solid #34d399;
+  outline-offset: 4px;
 }
 
-.wealthify-home__feature:hover {
-  border-color: var(--wealthify-green);
-  box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1200px) {
+  .wf-home-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wealthify-home .wf-home-hero {
+    padding: 30px;
+  }
 }
 
-.wealthify-home__icon {
-  display: inline-grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-bottom: 0.75rem;
-  place-items: center;
-  border-radius: 8px;
-  background-color: #d1fae5;
-  color: #065f46;
-  font-size: 1.25rem;
+@media (max-width: 1050px) {
+  .wealthify-home .wf-home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .wf-home-preview {
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wf-home-feature-grid,
+  .wf-home-step-grid,
+  .wf-home-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .wealthify-home .wf-home-hero {
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .wf-home-benefits > div {
+    justify-content: flex-start;
+  }
+
+  .wf-home-actions .wf-home-btn {
+    width: 100%;
+  }
+
+  .wf-home-section {
+    padding-top: 40px;
+  }
+
+  .wf-home-preview {
+    padding: 18px;
+  }
+
+  .wf-home-cta {
+    padding: 25px;
+  }
+
+  .wf-home-mini-grid strong {
+    font-size: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wealthify-home__feature {
-    transition: none;
+  .wealthify-home * {
+    transition: none !important;
   }
 }
