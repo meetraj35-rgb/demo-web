@@ -1,51 +1,18 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 
-const USERS_KEY = 'wealthify_users';
-const CURRENT_USER_KEY = 'wealthify_current_user';
+import { useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
-export function readRecords(key) {
-  const records = JSON.parse(localStorage.getItem(key) ?? '[]');
+import AuthShell from "../../Components/AuthShell";
+import { createTemporaryAuth } from "../../Utils/Supabase";
 
-  if (!Array.isArray(records)) {
-    throw new Error('Invalid saved records');
-  }
-
-  return records;
-}
-
-export function readUsers() {
-  return readRecords(USERS_KEY);
-}
-
-export function saveUsers(users) {
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-}
-
-export function readCurrentUser() {
-  const session = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) ?? 'null');
-
-  if (session === null) {
-    return null;
-  }
-
-  return readUsers().find((user) => user.id === session.id) ?? null;
-}
-
-export function saveCurrentUser({ id, name, email }) {
-  localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({ id, name, email }));
-}
-
-export function clearCurrentUser() {
-  localStorage.removeItem(CURRENT_USER_KEY);
-}
+// COMMON USER PANEL
 
 export function UserPanel({ title, children }) {
   return (
     <div className="container py-4">
       <div
-        className="card shadow-sm mx-auto"
-        style={{ maxWidth: '32rem', borderRadius: 12 }}
+        className="card shadow-sm mx-auto rounded-3"
+        style={{ maxWidth: "32rem" }}
       >
         <div className="card-body p-4">
           <h1 className="h3 mb-3">{title}</h1>
@@ -57,74 +24,326 @@ export function UserPanel({ title, children }) {
 }
 
 export default function Register() {
-  const navigate = useNavigate();
-  const [error, setError] = useState('');
 
-  function handleSubmit(event) {
+  const navigate = useNavigate();
+  const client = useRef(null);
+
+  const [email, setEmail] = useState("");
+  const [step, setStep] = useState("register");
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event) {
+
     event.preventDefault();
-    setError('');
+
+    if (busy) return;
 
     const form = new FormData(event.currentTarget);
-    const name = form.get('name').trim();
-    const email = form.get('email').trim().toLowerCase();
 
-    if (name.length < 2) {
-      setError('Enter a demo name with at least two characters.');
-      return;
-    }
+    setBusy(true);
+    setError("");
+    setMessage("");
 
     try {
-      const users = readUsers();
 
-      if (users.some((user) => user.email.toLowerCase() === email)) {
-        setError('An account with this email already exists. Please log in.');
-        return;
+      if (!client.current) {
+        client.current = createTemporaryAuth();
       }
 
-      const user = { id: crypto.randomUUID(), name, email };
-      saveUsers([...users, user]);
-      navigate('/login', { state: { registered: true, email } });
-    } catch {
-      setError('The demo account could not be saved. Check your browser storage.');
+      const auth = client.current.auth;
+
+      // CREATE ACCOUNT
+
+      if (step === "register") {
+
+        const name = String(form.get("name")).trim();
+        const password = String(form.get("password"));
+
+        if (name.length < 2) {
+          throw new Error("Enter a valid name.");
+        }
+
+        if (password !== form.get("confirm")) {
+          throw new Error("Passwords do not match.");
+        }
+
+        const { data, error } = await auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            data: { name }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+
+          await auth.signOut({ scope: "local" });
+
+          navigate("/login", {
+            replace: true,
+            state: {
+              registered: true,
+              email
+            }
+          });
+
+        } else {
+
+          setStep("verify");
+
+        }
+
+      } else {
+
+        // VERIFY EMAIL OTP
+
+        const { error } = await auth.verifyOtp({
+          email: email.trim(),
+          token: String(form.get("otp")).trim(),
+          type: "email"
+        });
+
+        if (error) throw error;
+
+        await auth.signOut({ scope: "local" });
+
+        navigate("/login", {
+          replace: true,
+          state: {
+            registered: true,
+            email
+          }
+        });
+
+      }
+
+    } catch (err) {
+
+      setError(err.message || "Registration failed.");
+
+    } finally {
+
+      setBusy(false);
+
+    }
+  }
+
+  async function resendOTP() {
+
+    setBusy(true);
+    setError("");
+    setMessage("");
+
+    try {
+
+      const { error } =
+        await client.current.auth.resend({
+          type: "signup",
+          email: email.trim()
+        });
+
+      if (error) throw error;
+
+      setMessage("New code requested. Check your email.");
+
+    } catch (err) {
+
+      setError(err.message);
+
+    } finally {
+
+      setBusy(false);
+
     }
   }
 
   return (
-    <UserPanel title="Create a Wealthify demo account">
-      <p className="text-secondary">
-        Use a sample name and email such as student@example.com.
-      </p>
 
-      {error && <p className="alert alert-danger" role="alert">{error}</p>}
+    <AuthShell
+      title={
+        step === "register"
+          ? "Create Your Account"
+          : "Verify Your Email"
+      }
+      subtitle={
+        step === "register"
+          ? "Start your financial journey."
+          : `Enter the OTP sent to ${email}.`
+      }
+    >
 
-      <form onSubmit={handleSubmit}>
-        <label className="form-label" htmlFor="register-name">Name</label>
-        <input
-          id="register-name"
-          name="name"
-          className="form-control mb-3"
-          autoComplete="off"
-          maxLength={80}
-          required
-        />
+      {error && (
+        <p className="alert alert-danger" role="alert">
+          {error}
+        </p>
+      )}
 
-        <label className="form-label" htmlFor="register-email">Demo email</label>
-        <input
-          id="register-email"
-          name="email"
-          type="email"
-          className="form-control mb-3"
-          autoComplete="off"
-          maxLength={254}
-          required
-        />
+      {message && (
+        <p className="alert alert-success" role="status">
+          {message}
+        </p>
+      )}
 
-        <button className="btn btn-success w-100 rounded-3" type="submit">
-          Create account
+      <form onSubmit={submit} key={step}>
+
+        {step === "register" ? (
+
+          <>
+
+            <label className="wf-auth-label" htmlFor="reg-name">
+              Full Name
+            </label>
+
+            <div className="wf-auth-input">
+
+              <i className="bi bi-person" />
+
+              <input
+                id="reg-name"
+                name="name"
+                placeholder="Enter Full Name"
+                autoComplete="name"
+                maxLength={80}
+                required
+              />
+
+            </div>
+
+            <label className="wf-auth-label" htmlFor="reg-email">
+              Email Address
+            </label>
+
+            <div className="wf-auth-input">
+
+              <i className="bi bi-envelope" />
+
+              <input
+                id="reg-email"
+                type="email"
+                placeholder="Enter Email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+
+            </div>
+
+            <label className="wf-auth-label" htmlFor="reg-password">
+              Password
+            </label>
+
+            <div className="wf-auth-input">
+
+              <i className="bi bi-lock" />
+
+              <input
+                id="reg-password"
+                name="password"
+                type="password"
+                placeholder="Minimum 8 Characters"
+                autoComplete="new-password"
+                minLength={8}
+                required
+              />
+
+            </div>
+
+            <label className="wf-auth-label" htmlFor="reg-confirm">
+              Confirm Password
+            </label>
+
+            <div className="wf-auth-input">
+
+              <i className="bi bi-lock-fill" />
+
+              <input
+                id="reg-confirm"
+                name="confirm"
+                type="password"
+                placeholder="Confirm Password"
+                autoComplete="new-password"
+                minLength={8}
+                required
+              />
+
+            </div>
+
+          </>
+
+        ) : (
+
+          <>
+
+            <label className="wf-auth-label" htmlFor="reg-otp">
+              Enter 6-Digit OTP
+            </label>
+
+            <div className="wf-auth-input">
+
+              <i className="bi bi-shield-check" />
+
+              <input
+                id="reg-otp"
+                name="otp"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                placeholder="Enter OTP"
+                required
+              />
+
+            </div>
+
+          </>
+
+        )}
+
+        <button
+          className="wf-auth-submit"
+          type="submit"
+          disabled={busy}
+        >
+
+          {busy
+            ? "Please wait..."
+            : step === "register"
+            ? "Register"
+            : "Verify Email"}
+
         </button>
+
       </form>
 
-      <p className="mt-3 mb-0">Already registered? <Link to="/login">Login</Link></p>
-    </UserPanel>
+      {step === "verify" && (
+
+        <button
+          type="button"
+          className="btn btn-link mt-2"
+          disabled={busy}
+          onClick={resendOTP}
+        >
+          Resend OTP
+        </button>
+
+      )}
+
+      <p className="wf-auth-switch">
+
+        Already registered?{" "}
+
+        <Link to="/login">
+          Login Now
+        </Link>
+
+      </p>
+
+    </AuthShell>
+
   );
 }

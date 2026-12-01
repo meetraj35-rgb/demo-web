@@ -1,113 +1,92 @@
 
 import React from "react";
-import { Outlet, useNavigate } from "react-router-dom";
-import { readCurrentUser } from "../Pages/User/Register";
+
+import {
+  Outlet,
+  useNavigate
+} from "react-router-dom";
+
+import { useFinance } from "../Context/Financecontext";
 
 export default function ProtectedRoute() {
 
+  const { currentUser, authLoading } = useFinance();
+
   const navigate = useNavigate();
 
-  let user = null;
+  if (authLoading) {
 
-  try {
-    user = readCurrentUser();
-  } catch {
-    user = null;
+    return <p role="status">Checking Login...</p>;
+
   }
 
-  if (!user) {
-    return (
+  if (currentUser) {
+
+    return <Outlet key={currentUser.id} />;
+
+  }
+
+  return (
+
+    <div
+      className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"
+      style={{
+        background: "rgba(15,23,42,.65)",
+        backdropFilter: "blur(4px)",
+        zIndex: 9999
+      }}
+    >
+
       <div
-        className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"
+        className="bg-white shadow-lg rounded-4 p-4 text-center"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="login-required"
         style={{
-          background: "rgba(15, 23, 42, 0.65)",
-          backdropFilter: "blur(4px)",
-          zIndex: 9999
+          width: "420px",
+          maxWidth: "100%"
         }}
       >
 
-        <div
-          className="bg-white shadow-lg text-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="login-required-title"
-          style={{
-            width: "420px",
-            maxWidth: "100%",
-            borderRadius: "20px"
-          }}
-        >
+        <i className="bi bi-lock-fill text-success display-5" />
 
-          {/* LOCK ICON */}
+        <h2 id="login-required" className="h3 mt-3">
+          Login Required!
+        </h2>
 
-          <div
-            className="d-flex align-items-center justify-content-center mx-auto mb-3"
-            style={{
-              width: "85px",
-              height: "85px",
-              background: "#D1FAE5",
-              borderRadius: "50%"
-            }}
+        <p>
+          Please login first to access
+          this feature of Wealthify.
+        </p>
+
+        <div className="d-flex justify-content-center gap-3">
+
+          <button
+            type="button"
+            className="btn btn-outline-secondary"
+            onClick={() =>
+              navigate("/", { replace: true })
+            }
           >
-            <i
-              className="bi bi-lock-fill"
-              style={{
-                fontSize: "40px",
-                color: "#047857"
-              }}
-            ></i>
-          </div>
+            Cancel
+          </button>
 
-          {/* POPUP MESSAGE */}
-
-          <h2
-            id="login-required-title"
-            style={{
-              color: "#0F172A",
-              fontWeight: "700"
-            }}
+          <button
+            type="button"
+            autoFocus
+            className="btn btn-success"
+            onClick={() =>
+              navigate("/login", { replace: true })
+            }
           >
-            Login Required!
-          </h2>
-
-          <p className="text-muted my-3">
-            Please login first to access this
-            feature of Wealthify.
-          </p>
-
-          {/* BUTTONS */}
-
-          <div className="d-flex justify-content-center gap-3 mt-4">
-
-            <button
-              className="btn btn-outline-secondary"
-              onClick={() => navigate("/", { replace: true })}
-            >
-              Cancel
-            </button>
-
-            <button
-              className="btn"
-              autoFocus
-              style={{
-                background: "#6EE7B7",
-                color: "#0F172A",
-                fontWeight: "600",
-                borderRadius: "8px"
-              }}
-              onClick={() => navigate("/login", { replace: true })}
-            >
-              <i className="bi bi-box-arrow-in-right me-2"></i>
-              Login Now
-            </button>
-
-          </div>
+            Login Now
+          </button>
 
         </div>
 
       </div>
-    );
-  }
 
-  return <Outlet key={user.id} />;
+    </div>
+
+  );
 }

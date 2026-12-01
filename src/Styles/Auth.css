@@ -1,0 +1,412 @@
+
+/* ==================================
+   WEALTHIFY AUTHENTICATION DESIGN
+================================== */
+
+.wf-auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 70px);
+  padding: clamp(24px, 5vw, 78px);
+  background:
+    radial-gradient(
+      ellipse at 78% 0%,
+      #174779 0,
+      transparent 50%
+    ),
+    linear-gradient(145deg, #06172b, #082443);
+  font-family: Poppins, sans-serif;
+  color: white;
+}
+
+/* LEFT SIDE */
+
+.wf-auth-intro {
+  min-width: 0;
+  position: relative;
+}
+
+.wf-auth-brand {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 56px);
+  text-decoration: none;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.wf-auth-brand img {
+  width: 70px;
+  height: auto;
+}
+
+.wf-auth-brand-light,
+.wf-auth-brand-light:hover {
+  color: white;
+}
+
+.wf-auth-brand span span {
+  color: #10B981;
+}
+
+.wf-auth-tagline {
+  color: #CBD5E1;
+  font-size: 16px;
+  margin: 12px 0 40px;
+}
+
+.wf-auth-intro h1 {
+  font-size: clamp(34px, 4.2vw, 66px);
+  color: white;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -1.4px;
+}
+
+.wf-auth-intro h1 span {
+  color: #6EE7B7;
+}
+
+.wf-auth-description {
+  color: #DBEAFE;
+  font-size: 18px;
+  max-width: 530px;
+  line-height: 1.6;
+}
+
+.wf-auth-benefits {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.wf-auth-benefits li {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font-size: 18px;
+}
+
+.wf-auth-benefits i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #065f465c;
+  color: #6EE7B7;
+  border-radius: 50%;
+  font-size: 23px;
+}
+
+.wf-auth-art {
+  display: block;
+  width: min(100%, 400px);
+  height: auto;
+  margin-left: auto;
+  border-radius: 18px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 8%,
+    #000 91%,
+    transparent
+  );
+}
+
+/* RIGHT SIDE CARD */
+
+.wf-auth-card {
+  background: white;
+  color: #0F172A;
+  border-radius: 24px;
+  padding: clamp(22px, 3.7vw, 55px);
+  box-shadow: 0 24px 70px #02061755;
+  width: 100%;
+  max-width: 650px;
+  justify-self: center;
+  min-width: 0;
+}
+
+.wf-auth-brand-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #0F172A;
+  font-size: clamp(32px, 4vw, 52px);
+  margin: 0 auto 26px;
+  width: max-content;
+  max-width: 100%;
+}
+
+.wf-auth-brand-card:hover {
+  color: #0F172A;
+}
+
+.wf-auth-brand-card img {
+  width: 90px;
+  height: 90px;
+}
+
+.wf-auth-card h2 {
+  color: #0F172A;
+  text-align: center;
+  font-size: clamp(22px, 2.5vw, 34px);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.wf-auth-subtitle {
+  text-align: center;
+  color: #475569;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+/* INPUT FIELDS */
+
+.wf-auth-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.wf-auth-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  min-height: 54px;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  background: #F8FAFC;
+  margin-bottom: 18px;
+  color: #475569;
+}
+
+.wf-auth-input:focus-within {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px #10b98122;
+}
+
+.wf-auth-input > i {
+  font-size: 20px;
+}
+
+.wf-auth-input input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 14px 0;
+  font-size: 15px;
+  color: #0F172A;
+}
+
+.wf-auth-eye {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  padding: 6px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* REMEMBER AND FORGOT */
+
+.wf-auth-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 22px;
+  font-size: 13px;
+}
+
+.wf-auth-options label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin: 0;
+}
+
+.wf-auth-options input {
+  accent-color: #047857;
+}
+
+.wf-auth-card a:not(.wf-auth-brand) {
+  color: #047857;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.wf-auth-card a:hover:not(.wf-auth-brand) {
+  text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+
+.wf-auth-submit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  background: #0F172A;
+  color: white;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.wf-auth-submit:hover {
+  background: #065F46;
+}
+
+.wf-auth-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* DIVIDER */
+
+.wf-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 24px 0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.wf-auth-divider::before,
+.wf-auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #CBD5E1;
+}
+
+.wf-auth-switch {
+  text-align: center;
+  color: #334155;
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.wf-auth-back {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+.wf-auth-demo {
+  color: #64748B;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+/* THANK YOU POPUP */
+
+.wf-auth-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0f172ab8;
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.wf-auth-success-card {
+  width: min(100%, 430px);
+  background: white;
+  border-radius: 22px;
+  padding: 35px;
+  box-shadow: 0 20px 60px #02061766;
+}
+
+.wf-auth-success {
+  text-align: center;
+}
+
+.wf-auth-success > i {
+  display: block;
+  color: #059669;
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.wf-auth-success p {
+  color: #475569;
+  margin: 12px 0 22px;
+  overflow-wrap: anywhere;
+}
+
+.wf-auth a:focus-visible,
+.wf-auth button:focus-visible {
+  outline: 3px solid #10B981;
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+  .wf-auth {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 25px 18px 40px;
+  }
+
+  .wf-auth-intro {
+    text-align: center;
+  }
+
+  .wf-auth-tagline {
+    margin: 10px 0 0;
+  }
+
+  .wf-auth-intro h1,
+  .wf-auth-description,
+  .wf-auth-benefits,
+  .wf-auth-art {
+    display: none;
+  }
+
+  .wf-auth-card {
+    max-width: 540px;
+  }
+
+  .wf-auth-brand-card img {
+    width: 65px;
+    height: 65px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-auth * {
+    transition: none;
+  }
+}

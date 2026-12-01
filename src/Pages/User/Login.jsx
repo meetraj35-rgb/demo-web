@@ -1,64 +1,293 @@
-import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { readUsers, saveCurrentUser, UserPanel } from './Register';
+
+import { useState } from "react";
+import {
+  Link,
+  useLocation,
+  useNavigate
+} from "react-router-dom";
+
+import AuthShell from "../../Components/AuthShell";
+import { supabase } from "../../Utils/Supabase";
 
 export default function Login() {
+
   const navigate = useNavigate();
   const { state } = useLocation();
-  const [error, setError] = useState('');
 
-  function handleSubmit(event) {
+  const [error, setError] = useState("");
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [success, setSuccess] = useState(null);
+
+  const [remember, setRemember] = useState(() => {
+    try {
+      return !!localStorage.getItem(
+        "wealthify_remember_email"
+      );
+    } catch {
+      return false;
+    }
+  });
+
+  const [email, setEmail] = useState(() => {
+    try {
+      return state?.email ??
+        localStorage.getItem(
+          "wealthify_remember_email"
+        ) ?? "";
+    } catch {
+      return state?.email ?? "";
+    }
+  });
+
+  // LOGIN FUNCTION
+
+  async function handleSubmit(event) {
+
     event.preventDefault();
-    setError('');
 
-    const form = new FormData(event.currentTarget);
-    const email = form.get('email').trim().toLowerCase();
+    if (busy) return;
+
+    setError("");
+    setBusy(true);
+
+    const password = new FormData(
+      event.currentTarget
+    ).get("password");
 
     try {
-      const user = readUsers().find(
-        (account) => account.email.toLowerCase() === email
-      );
 
-      if (!user) {
-        setError('Demo account not found. Register with this email first.');
-        return;
+      const { data, error } =
+        await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password
+        });
+
+      if (error) throw error;
+
+      const user = data.user;
+
+      try {
+        if (remember) {
+          localStorage.setItem(
+            "wealthify_remember_email",
+            user.email
+          );
+        } else {
+          localStorage.removeItem(
+            "wealthify_remember_email"
+          );
+        }
+      } catch {
+        // Optional email preference
       }
 
-      saveCurrentUser(user);
-      navigate('/dashboard', { replace: true });
-    } catch {
-      setError('The demo account could not be opened. Check your browser storage.');
+      setSuccess(
+        user.user_metadata?.name || user.email
+      );
+
+    } catch (err) {
+
+      setError(
+        err.message || "Unable to login."
+      );
+
+    } finally {
+
+      setBusy(false);
+
     }
   }
 
   return (
-    <UserPanel title="Login to Wealthify">
+
+    <AuthShell
+      title="Login to Your Account"
+      subtitle="Welcome back! Please login to continue."
+    >
+
       {state?.registered && (
-        <p className="alert alert-success" role="status">
-          Account created. You can log in with your demo email.
+        <p className="alert alert-success">
+          Account created. You can login now.
         </p>
       )}
-      {error && <p className="alert alert-danger" role="alert">{error}</p>}
 
-      <form onSubmit={handleSubmit}>
-        <label className="form-label" htmlFor="login-email">Demo email</label>
-        <input
-          id="login-email"
-          name="email"
-          type="email"
-          className="form-control mb-3"
-          defaultValue={state?.email ?? ''}
-          autoComplete="off"
-          required
-        />
-        <button className="btn btn-success w-100 rounded-3" type="submit">
-          Login
-        </button>
-      </form>
+      {state?.reset && (
+        <p className="alert alert-success">
+          Password updated. Please login.
+        </p>
+      )}
 
-      <p className="mt-3 mb-0">
-        New to Wealthify? <Link to="/register">Create a demo account</Link>
-      </p>
-    </UserPanel>
+      {error && (
+        <p className="alert alert-danger" role="alert">
+          {error}
+        </p>
+      )}
+
+      {/* THANK YOU POPUP */}
+
+      {success ? (
+
+        <div
+          className="wf-auth-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="login-success-title"
+        >
+
+          <div className="wf-auth-success wf-auth-success-card">
+
+            <i className="bi bi-check-circle-fill" />
+
+            <h2 id="login-success-title">
+              Thank You for Login!
+            </h2>
+
+            <p>
+              Welcome, {success}. You have successfully
+              logged in to Wealthify.
+            </p>
+
+            <button
+              type="button"
+              autoFocus
+              className="wf-auth-submit"
+              onClick={() =>
+                navigate("/dashboard", {
+                  replace: true
+                })
+              }
+            >
+              Go to Dashboard
+              <i className="bi bi-arrow-right" />
+            </button>
+
+          </div>
+
+        </div>
+
+      ) : (
+
+        <form onSubmit={handleSubmit}>
+
+          {/* EMAIL */}
+
+          <label
+            className="wf-auth-label"
+            htmlFor="login-email"
+          >
+            Email Address
+          </label>
+
+          <div className="wf-auth-input">
+
+            <i className="bi bi-person" />
+
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              placeholder="Enter Email Address"
+              autoComplete="username"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+
+          </div>
+
+          {/* PASSWORD */}
+
+          <label
+            className="wf-auth-label"
+            htmlFor="login-password"
+          >
+            Password
+          </label>
+
+          <div className="wf-auth-input">
+
+            <i className="bi bi-lock" />
+
+            <input
+              id="login-password"
+              name="password"
+              type={show ? "text" : "password"}
+              placeholder="Enter Password"
+              autoComplete="current-password"
+              required
+            />
+
+            <button
+              type="button"
+              className="wf-auth-eye"
+              aria-label={
+                show ? "Hide password" : "Show password"
+              }
+              onClick={() => setShow(!show)}
+            >
+              <i
+                className={`bi bi-${
+                  show ? "eye" : "eye-slash"
+                }`}
+              />
+            </button>
+
+          </div>
+
+          {/* REMEMBER AND FORGOT */}
+
+          <div className="wf-auth-options">
+
+            <label>
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(e) =>
+                  setRemember(e.target.checked)
+                }
+              />
+
+              Remember Email
+            </label>
+
+            <Link to="/forgot-password">
+              Forgot Password?
+            </Link>
+
+          </div>
+
+          <button
+            className="wf-auth-submit"
+            disabled={busy}
+            type="submit"
+          >
+
+            <i className="bi bi-box-arrow-in-right" />
+
+            {busy ? "Logging in..." : "Login"}
+
+          </button>
+
+          <div className="wf-auth-divider">
+            OR
+          </div>
+
+          <p className="wf-auth-switch">
+
+            Don't have an account?{" "}
+
+            <Link to="/register">
+              Register Now
+            </Link>
+
+          </p>
+
+        </form>
+
+      )}
+
+    </AuthShell>
+
   );
 }

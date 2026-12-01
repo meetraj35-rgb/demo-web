@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { readCurrentUser, readRecords } from './Register';
+import { useFinance } from '../../Context/Financecontext';
 
 const currency = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -7,39 +7,12 @@ const currency = new Intl.NumberFormat('en-IN', {
 });
 
 export default function Dashboard() {
-  let user;
-  let transactions;
-
-  try {
-    user = readCurrentUser();
-
-    if (!user) {
-      return (
-        <div className="container py-4">
-          <h1 className="h3">Financial Dashboard</h1>
-          <p>No active demo user. Log in to view your transactions.</p>
-          <Link to="/login" className="btn btn-success rounded-3">Login</Link>
-        </div>
-      );
-    }
-
-    transactions = readRecords('wealthify_transactions').filter(
-      (entry) =>
-        entry?.userId === user.id &&
-        (entry.type === 'income' || entry.type === 'expense') &&
-        Number.isFinite(entry.amount) &&
-        entry.amount > 0
-    );
-  } catch {
-    return (
-      <div className="container py-4">
-        <h1 className="h3">Financial Dashboard</h1>
-        <p className="alert alert-danger" role="alert">
-          Wealthify could not read the saved dashboard data.
-        </p>
-      </div>
-    );
-  }
+  const { currentUser: user, transactions: allTransactions, storageError } = useFinance();
+  if (storageError) return <p className="alert alert-danger" role="alert">{storageError}</p>;
+  if (!user) return <Link to="/login">Login</Link>;
+  const transactions = allTransactions.filter(entry =>
+    (entry.type === 'income' || entry.type === 'expense') && Number.isFinite(entry.amount) && entry.amount > 0
+  );
 
   const totals = transactions.reduce(
     (sum, entry) => {

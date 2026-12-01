@@ -1,76 +1,57 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { readStorage, STORAGE_KEYS } from "../Utils/Storage";
+import { supabase } from "../Utils/Supabase";
 
 const FinanceContext = createContext(null);
 
-function readFinanceData() {
-  try {
-    const currentUser = readStorage(STORAGE_KEYS.currentUser, null);
-    const allTransactions = readStorage(STORAGE_KEYS.transactions, []);
-
-    if (!Array.isArray(allTransactions)) {
-      throw new Error("Expected an array of transactions.");
-    }
-
-    const hasValidUser =
-      currentUser !== null &&
-      typeof currentUser === "object" &&
-      ((typeof currentUser.id === "string" && currentUser.id.trim() !== "") ||
-        Number.isFinite(currentUser.id));
-
-    return {
-      currentUser: hasValidUser ? currentUser : null,
-      transactions: hasValidUser
-        ? allTransactions.filter(
-            (transaction) => transaction?.userId === currentUser.id
-          )
-        : [],
-      storageError: "",
-    };
-  } catch {
-    return {
-      currentUser: null,
-      transactions: [],
-      storageError: "Wealthify could not read the saved demo data.",
-    };
-  }
-}
-
 export function FinanceProvider({ children }) {
-  const [financeData, setFinanceData] = useState(readFinanceData);
-
-  function refreshFinance() {
-    setFinanceData(readFinanceData());
-  }
+  const [session, setSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [, setRevision] = useState(0);
+  const refreshFinance = useCallback(() => setRevision(n => n + 1), []);
 
   useEffect(() => {
-    function handleStorage(event) {
-      if (
-        event.key === null ||
-        event.key === STORAGE_KEYS.currentUser ||
-        event.key === STORAGE_KEYS.transactions
-      ) {
-        setFinanceData(readFinanceData());
-      }
-    }
-
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+      setAuthLoading(false);
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    const listener = event => {
+      if (event.key === null || event.key === STORAGE_KEYS.transactions) refreshFinance();
+    };
+    window.addEventListener("storage", listener);
+    return () => window.removeEventListener("storage", listener);
+  }, [refreshFinance]);
+
+  const user = session?.user;
+  const currentUser = user ? {
+    id: user.id,
+    name: user.user_metadata?.name || user.email,
+    email: user.email
+  } : null;
+
+  const financeData = (() => {
+    try {
+      const all = readStorage(STORAGE_KEYS.transactions, []);
+      if (!Array.isArray(all)) throw new Error("Invalid records");
+      return { transactions: user ? all.filter(t => t?.userId === user.id) : [], storageError: "" };
+    } catch {
+      return { transactions: [], storageError: "Could not read saved demo data." };
+    }
+  })();
+
   return (
-    <FinanceContext.Provider value={{ ...financeData, refreshFinance }}>
+    <FinanceContext.Provider value={{ currentUser, authLoading, ...financeData, refreshFinance }}>
       {children}
     </FinanceContext.Provider>
   );
 }
 
 export function useFinance() {
-  const finance = useContext(FinanceContext);
-
-  if (!finance) {
-    throw new Error("useFinance must be used inside FinanceProvider.");
-  }
-
-  return finance;
+  const value = useContext(FinanceContext);
+  if (!value) throw new Error("useFinance requires FinanceProvider.");
+  return value;
 }
