@@ -7,6 +7,7 @@ import ProtectedRoute from "./Components/ProtectedRoute";
 
 import "./App.css";
 
+
 // USER MODULE
 
 import Home from "./Pages/User/Home";

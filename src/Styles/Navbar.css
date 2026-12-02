@@ -1,28 +1,81 @@
-.wealthify-navbar {
-  position: sticky;
-  top: 0;
+.wealth-navbar {
+  background: #0f172a;
+  min-height: 72px;
+  padding: 12px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   z-index: 1030;
-  display: flex;
-  align-items: center;
-  min-height: var(--wf-header-height);
-  background: var(--wf-primary);
 }
 
-.wealthify-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--wf-card);
-  font-size: 1.25rem;
-  font-weight: 700;
-  text-decoration: none;
+.wealth-navbar .navbar-brand {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
 }
 
-.wealthify-brand:hover,
-.wealthify-brand:focus-visible {
+.wealth-navbar .navbar-brand i {
+  color: #10b981;
+}
+
+.wealth-navbar ol {
+  list-style: none;
+}
+
+.wealth-navbar .nav-link {
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 13px !important;
+  border-radius: 8px;
+  transition: 0.25s ease;
+  white-space: nowrap;
+}
+
+.wealth-navbar .nav-link:hover,
+.wealth-navbar .nav-link.active {
+  background: rgba(16, 185, 129, 0.12);
   color: #6ee7b7;
 }
 
-.wealthify-brand .bi {
-  color: var(--wf-secondary);
+.wealth-navbar .dropdown-menu {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px;
+  min-width: 210px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.wealth-navbar .dropdown-item {
+  padding: 11px 15px;
+  border-radius: 7px;
+  color: #0f172a;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.wealth-navbar .dropdown-item:hover,
+.wealth-navbar .dropdown-item.active {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.wealth-navbar .account-btn {
+  background: #10b981;
+  color: #ffffff;
+  padding: 10px 18px !important;
+}
+
+.wealth-navbar .account-btn:hover {
+  background: #059669;
+  color: #ffffff;
+}
+
+@media (max-width: 1199px) {
+  .wealth-navbar .navbar-collapse {
+    padding-top: 15px;
+  }
+
+  .wealth-navbar .nav-item {
+    margin-bottom: 5px;
+  }
 }

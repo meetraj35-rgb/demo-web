@@ -104,8 +104,31 @@
   font-weight: 700;
 }
 
-@media (min-width: 992px) {
-  .wealthify-layout-body {
-    flex-direction: row;
-  }
+.wealthify-layout-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: calc(100vh - 72px);
+}
+
+.wealthify-content {
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
+}
+
+#wealthify-main {
+  width: 100%;
+  margin-left: 0;
+}
+.main-content {
+  margin-left: 0 !important;
+  width: 100%;
+  min-height: calc(100vh - 72px);
+  padding: 24px;
+}
+
+.app-layout {
+  display: block;
+  width: 100%;
 }
