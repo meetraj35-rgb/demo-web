@@ -280,7 +280,7 @@ export default function Register() {
           <>
 
             <label className="wf-auth-label" htmlFor="reg-otp">
-              Enter 6-Digit OTP
+              Enter 8-Digit OTP
             </label>
 
             <div className="wf-auth-input">
@@ -292,8 +292,9 @@ export default function Register() {
                 name="otp"
                 inputMode="numeric"
                 autoComplete="one-time-code"
-                pattern="[0-9]{6}"
-                maxLength={6}
+                pattern="[0-9]{8}"
+                maxLength={8}
+                minLength={8}
                 placeholder="Enter OTP"
                 required
               />
