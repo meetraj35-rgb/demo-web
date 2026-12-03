@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import "../Styles/Navbar.css";
+import ThemeToggle from "./ThemeToggle";
 
 function Navbar() {
   const menus = [
@@ -106,15 +107,17 @@ return(
             </li>
 
           </ol>
-
+          <ThemeToggle />
           <ol className="navbar-nav">
             <li className="nav-item dropdown">
+              
               <button
                 className="nav-link dropdown-toggle account-btn"
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
                 type="button"
               >
+                
                 <i className="bi bi-person-circle me-2"></i>
                 Account
               </button>
