@@ -1,0 +1,414 @@
+
+/* ==============================
+   WEALTHIFY PROFILE PAGE
+============================== */
+
+.wf-profile-page {
+  background: #f1f5f9;
+  min-height: 80vh;
+  padding: 45px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.wf-profile-page .wf-profile-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.wf-profile-page .wf-profile-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+}
+
+/* ==============================
+   PROFILE BANNER
+============================== */
+
+.wf-profile-page .wf-profile-banner {
+  height: auto;
+  min-height: 230px;
+  padding: 30px 40px;
+  background: linear-gradient(
+    120deg,
+    #0f172a,
+    #1e293b,
+    #059669
+  );
+  position: relative;
+}
+
+.wf-profile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.wf-profile-top span {
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.wf-profile-top i {
+  color: #6ee7b7;
+  font-size: 28px;
+}
+
+/* ==============================
+   PROFILE HEADER
+============================== */
+
+.wf-profile-page .wf-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+/* ==============================
+   PROFILE AVATAR
+============================== */
+
+.wf-profile-page .wf-profile-avatar {
+  width: 115px;
+  height: 115px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    135deg,
+    #10b981,
+    #6ee7b7
+  );
+  border: 5px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+  font-size: 36px;
+  font-weight: 800;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.wf-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==============================
+   NAME AND EMAIL COLOR FIX
+============================== */
+
+.wf-profile-page .wf-profile-user-info {
+  padding: 0;
+  min-width: 0;
+}
+
+.wf-profile-page .wf-profile-user-info h2 {
+  color: #ffffff !important;
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  overflow-wrap: anywhere;
+}
+
+.wf-profile-page .wf-profile-user-info p {
+  color: #e2e8f0 !important;
+  font-size: 15px;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   PROFILE BADGES
+============================== */
+
+.wf-profile-page .wf-profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wf-profile-page .wf-profile-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #a7f3d0;
+  border: 1px solid rgba(110, 231, 183, 0.4);
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==============================
+   FEATURE CARDS
+============================== */
+
+.wf-profile-page .wf-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 30px 35px;
+}
+
+.wf-profile-page .wf-profile-stat-box {
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #f8fafc
+  );
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 25px 15px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.wf-profile-stat-box:hover {
+  transform: translateY(-5px);
+  border-color: #10b981;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+}
+
+.wf-profile-page .wf-profile-stat-box i {
+  display: block;
+  font-size: 32px;
+  color: #10b981;
+  margin-bottom: 12px;
+}
+
+.wf-profile-page .wf-profile-stat-box h4 {
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.wf-profile-page .wf-profile-stat-box p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ==============================
+   EDIT PROFILE FORM
+============================== */
+
+.wf-profile-page .wf-profile-form-card {
+  margin: 0 35px 35px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+}
+
+.wf-profile-page .wf-profile-form-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #0f172a;
+  font-size: 27px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.wf-profile-form-title i {
+  color: #10b981;
+}
+
+.wf-profile-description {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.wf-profile-page .wf-profile-form-group {
+  margin-bottom: 22px;
+}
+
+.wf-profile-page .wf-profile-form-group label {
+  display: block;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ==============================
+   INPUT DESIGN
+============================== */
+
+.wf-profile-page .wf-profile-input-box {
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.wf-profile-page .wf-profile-input-box:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+.wf-profile-page .wf-profile-input-box i {
+  padding: 0 15px;
+  color: #64748b;
+  font-size: 17px;
+}
+
+.wf-profile-page .wf-profile-input-box input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 12px 15px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0f172a;
+  font-size: 15px;
+}
+
+.wf-profile-input-box input[readonly] {
+  color: #64748b;
+  cursor: default;
+}
+
+.wf-profile-note {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* ==============================
+   SAVE BUTTON
+============================== */
+
+.wf-profile-page .wf-profile-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(
+    135deg,
+    #059669,
+    #047857
+  );
+  color: #ffffff;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.25);
+  transition: 0.3s ease;
+}
+
+.wf-profile-save-btn:hover {
+  transform: translateY(-2px);
+  background: #065f46;
+}
+
+.wf-profile-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==============================
+   LOADING
+============================== */
+
+.wf-profile-loading {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+  .wf-profile-page {
+    padding: 25px 15px;
+  }
+
+  .wf-profile-page .wf-profile-banner {
+    padding: 25px;
+  }
+
+  .wf-profile-page .wf-profile-stats {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .wf-profile-page .wf-profile-form-card {
+    margin: 0 20px 20px;
+    padding: 22px;
+  }
+
+  .wf-profile-page .wf-profile-user-info h2 {
+    font-size: 27px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .wf-profile-page .wf-profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .wf-profile-page .wf-profile-badges {
+    justify-content: center;
+  }
+
+  .wf-profile-page .wf-profile-avatar {
+    width: 95px;
+    height: 95px;
+    font-size: 30px;
+  }
+
+  .wf-profile-page .wf-profile-save-btn {
+    width: 100%;
+  }
+
+  .wf-profile-page .wf-profile-form-title {
+    font-size: 22px;
+  }
+
+}
+.wf-profile-page .wf-profile-banner {
+  background: #172554 !important;
+}
+
+.wf-profile-page .wf-profile-user-info h2 {
+  color: #6EE7B7 !important;
+  text-shadow: none;
+}
+
+.wf-profile-page .wf-profile-user-info p {
+  color: #CBD5E1 !important;
+}
