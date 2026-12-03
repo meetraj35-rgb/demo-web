@@ -569,3 +569,133 @@
     transition: none !important;
   }
 }
+
+/* =========================
+   GOOGLE LOGIN DIVIDER
+========================= */
+
+.wf-google-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.wf-google-divider span {
+  flex: 1;
+  height: 1px;
+  background: #d1d5db;
+}
+
+.wf-google-divider p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================
+   GOOGLE LOGIN BUTTON
+========================= */
+
+.wf-google-btn {
+  width: 100%;
+  padding: 13px 20px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.wf-google-btn:hover {
+  background: #f8fafc;
+  border-color: #10b981;
+  box-shadow: 0 5px 15px #00000012;
+  transform: translateY(-2px);
+}
+
+.wf-google-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* FORGOT PASSWORD */
+
+.wf-forgot-link {
+  color: #059669;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wf-forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   LOGIN SUCCESS POPUP
+========================= */
+
+.wf-login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.wf-login-popup {
+  background: #ffffff;
+  color: #0f172a;
+  width: 420px;
+  max-width: 100%;
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 20px 50px #00000030;
+  animation: wfLoginPopup 0.35s ease;
+}
+
+.wf-success-icon {
+  color: #10b981;
+  font-size: 75px;
+}
+
+.wf-login-popup h2 {
+  margin-top: 15px;
+  font-weight: 700;
+}
+
+.wf-login-popup h5 {
+  color: #059669;
+}
+
+.wf-login-popup p {
+  color: #64748b;
+  margin: 18px 0;
+}
+
+@keyframes wfLoginPopup {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
